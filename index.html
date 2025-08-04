@@ -1,0 +1,179 @@
+
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trò chơi Trung</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: sans-serif;
+      position: relative;
+    }
+    #game {
+      background: url('nha.png') no-repeat center center;
+      background-size: cover;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+    }
+    .character {
+      position: absolute;
+      bottom: 0;
+      width: 20%;
+    }
+    #charNo { left: 16%; top: 35%; }
+    #charDo { right: 18%; top: 35%; }
+    #egg {
+      position: absolute;
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15%;
+      transition: transform 0.3s;
+    }
+    #question {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 4em;
+      color: #000;
+      background: #fff;
+      padding: 10px 30px;
+      border-radius: 15px;
+      border: 3px solid #0af;
+      text-align: center;
+      display: inline-block;
+    }
+    .answers {
+      position: absolute;
+      top: 25%;
+      width: 100%;
+      text-align: center;
+    }
+   .answers button {
+  width: 100px;
+  height: 100px;
+  font-size: 2em;
+  margin: 10px;
+  background: #fff;
+  border: 2px solid #4CAF50;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+    .answers button:hover {
+      background: gold;
+      transform: scale(1.2);
+    }
+    #menu {
+      background: url('nha.png') no-repeat center center;
+      background-size: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      padding-top: 30vh;
+    }
+    #menu button {
+      font-size: 2em;
+      margin: 10px;
+      padding: 10px 30px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+      background: #fff;
+      transition: background 0.3s, transform 0.2s;
+    }
+    #menu button:hover {
+      background: gold;
+      transform: scale(1.1);
+    }
+    #replay {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.5em;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 10;
+      border-radius: 10px;
+      border: none;
+background-color: #f9c5d1;
+color: black;
+  transition: background 0.3s;
+    }
+#backMenu {
+  position: absolute;
+  top: 80px; /* nằm dưới nút chơi lại */
+  right: 20px;
+  font-size: 1.5em;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 10px;
+  border: none;
+  background-color: gold;
+  color: black;
+  transition: background 0.3s;
+}
+
+@keyframes shake {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(-50%, -50%) rotate(2deg); }
+      50% { transform: translate(-50%, -50%) rotate(0deg); }
+      75% { transform: translate(-50%, -50%) rotate(-2deg); }
+    }
+
+    .shake {
+      animation: shake 0.8s infinite;
+    }
+#replay:hover {
+background-color: #f48fb1; /* Hồng hơi đậm khi rê chuột */
+  transform: scale(1.2);
+}
+#backMenu:hover {
+  transform: scale(1.2);  /* 👈 phóng to 120% */
+  background: gold;
+}
+  </style>
+</head>
+<body>
+  <div id="menu">
+    <button onclick="startGame('compare1to5')">So sánh số từ 1 đến 5</button>
+<button onclick="startGame('compare0to10')">So sánh số từ 0 đến 10</button>
+  </div>
+
+  <div id="game" style="display:none">
+    <img id="charNo" class="character" src="no.gif">
+    <img id="charDo" class="character" src="do.gif">
+    <img id="egg" src="trung1.png">
+
+    <div id="question"></div>
+    <div class="answers" id="answerButtons"></div>
+    <button id="replay" onclick="restartGame()">CHƠI LẠI</button>
+<button id="backMenu" onclick="goToMenu()">MENU</button>
+
+  </div>
+
+  <audio id="bgm" src="nhac.mp3" loop autoplay></audio>
+  <audio id="poc" src="poc.mp3"></audio>
+  <audio id="yeah" src="yeah.mp3"></audio>
+  <audio id="oh" src="oh.mp3"></audio>
+
+  <script src="game.js"></script>
+</body>
+</html>
